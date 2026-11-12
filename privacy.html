@@ -33,19 +33,11 @@
       </p>
       <aside class="policy-notice" aria-label="Release scope">
         <p>
-          This page describes native public release 2026.10.23 (14), for
-          iPhone and iPad running iOS 26 or iPadOS 26 or later, and the
-          external TestFlight beta 2026.10.22 (13). It distinguishes these
-          versions from earlier Expo versions and native betas. Optional Apple
+          This page describes the current native App Store release 2026.11.5
+          (18), which requires iOS 27 or iPadOS 27 or later. Optional Apple
           Intelligence features have additional compatibility requirements.
-          As verified on November 3, 2026, build 14 is Ready for Distribution
-          and Lifetime Access v3 is independently Approved. Version 2026.10.23
-          is available on the US App Store. External TestFlight availability
-          remains separate from public App Store distribution.
-        </p>
-        <p>
-          A prerelease disclosure for version 2026.11.5 (18) appears below.
-          Build 18 requires iOS 27 or iPadOS 27 or later.
+          Earlier Expo and native versions are identified where their behavior
+          differs. TestFlight availability is separate from App Store distribution.
         </p>
         <p>
           Previous policies:
@@ -83,26 +75,28 @@
         </p>
         <p>
           <strong>Build 18 setup draft.</strong> Before purchase, you can choose a
-          life area and draft your starting point and desired direction. The app
-          saves this optional draft on your device, separately from your journal,
-          and does not send the draft to an Inflection Point server or analytics
-          service. You can edit it or choose Discard setup draft. After the app
+          life area, draft your starting point and desired direction, and see a
+          personal summary. The app saves this optional draft on your device,
+          separately from your journal, and does not send it to an Inflection
+          Point server or analytics service. You can edit it or choose Discard
+          setup draft. After the app
           verifies lifetime access, the draft carries into setup for review and
           editing. Your answers become part of your journal when you save your
           journey. Section 5 describes Apple device backups.
         </p>
         <p>
           You may choose a profile photo or take an avatar photo using the
-          camera. Build 14 copies the chosen image into app-owned local storage. Camera access is requested when you choose to
-          take a photo. The app does not automatically pass your saved avatar
+          camera. The app copies the chosen image into app-owned local storage.
+          Camera access is requested when you choose to take a photo. The app
+          does not automatically pass your saved avatar
           or chosen profile photo to Image Playground. You may separately
           choose a personal photo inside Apple’s system sheet. The app does not
           request your contacts or device location.
         </p>
         <h2>2. Optional AI: daily debriefs and avatars</h2>
         <p>
-          Manual reflection does not send the entry to an AI generator. In
-          build 14, an optional daily debrief uses Apple’s on-device Foundation
+          Manual reflection does not send the entry to an AI generator. The
+          optional daily debrief uses Apple’s on-device Foundation
           Models framework. Your reflection, selected wins,
           violated constraints and relevant identity context are processed on
           your device. The app does not upload that debrief input for generation
@@ -121,7 +115,7 @@
         </p>
         <p>
           <strong>Optional avatars use Apple’s system Image Playground.</strong>
-          Build 14 first asks you to choose the text to share and agree to the
+          The app first asks you to choose the text to share and agree to the
           explanation. This can include selected active traits,
           an optional character name and up to two vision descriptions. The app
           passes that selected text to Apple’s sheet, not to Rork, and does not
@@ -175,13 +169,12 @@
           Apple processes payment and maintains Apple purchase records. The app
           receives purchase/access information, not your full payment-card
           details. The app is free to download. Lifetime Access v3 is a single
-          non-consumable in-app purchase. Build 14 requires lifetime access before
-          onboarding or use of the core protocol. Build 18 allows the setup draft
-          described above and requires lifetime access to save your journey or
-          use the core protocol. The US price is US$14.99; Apple shows the local
-          price before purchase.
-          There is no trial, free protocol tier or recurring subscription.
-          Build 14 uses Apple StoreKit directly and keeps a local
+          non-consumable in-app purchase. You can prepare the setup draft
+          described above before purchase. Lifetime access is required to save
+          your journey and use the core protocol. The US price is US$14.99.
+          Apple shows the local price before purchase. There is no trial, free
+          protocol tier or recurring subscription.
+          The app uses Apple StoreKit directly and keeps a local
           ownership cache. It does not contact RevenueCat or bundle a
           third-party purchase analytics SDK.
         </p>
@@ -216,7 +209,7 @@
           generation and app-lifecycle events to PostHog when enabled by the
           build configuration. This audit has not confirmed whether that
           conditional analytics path was enabled in a distributed beta.
-          Build 14 does not include that SDK analytics path, advertising
+          The current app does not include that SDK analytics path, advertising
           identifiers or a third-party crash/session analytics SDK. Apple may
           collect platform diagnostics under your Apple privacy settings.
         </p>
@@ -290,7 +283,7 @@
         <p>
           Apple device backups may include app data, depending on your settings.
           That is a platform backup, separate from an app-managed cloud sync or
-          build 14’s local recovery backup. See
+          the app’s local recovery backup. See
           <a href="https://support.apple.com/en-us/108770"
             >Apple’s backup information</a
           >.
@@ -299,7 +292,7 @@
           Earlier Expo versions provide a partial JSON export containing
           identity, quests and daily logs; it is not a complete backup of all
           collections. The earlier native beta already includes journey export
-          during full access. Build 14 provides complete
+          during full access. The current app provides complete
           JSON export, including saved guided-reset progress, reflections and
           applied-plan links, the rest of the journal and an embedded avatar when
           present. These journal records are also included in local recovery
@@ -320,7 +313,7 @@
         <p>
           <strong>Earlier Expo history:</strong> the free-tier retention logic
           can permanently remove daily logs older than its history window. Do
-          not rely on build 14’s saved-history behavior for an earlier
+          not rely on the current app’s saved-history behavior for an earlier
           installed Expo version, or assume it can recover entries already
           deleted.
         </p>
@@ -329,7 +322,7 @@
           window limits visibility while retaining older saved entries.
         </p>
         <p>
-          <strong>Build 14 history:</strong> lifetime access includes the
+          <strong>Current native history:</strong> lifetime access includes the
           full saved history, with no free-tier visibility window. The migration
           reads the legacy journal and retains the original for recovery until
           Reset all data. An unreadable journal is preserved for
@@ -337,15 +330,16 @@
           validation remains a release check.
         </p>
         <p>
-          Build 14 preserves open editor drafts in memory during journal
+          The app preserves open editor drafts in memory during journal
           recovery so you can explicitly retry saving after recovery succeeds.
           An unsaved draft is not a saved journal entry; this is not a promise
           that a draft survives force-quitting, a crash or device restart.
         </p>
         <p>
-          In build 14, Reset all data removes the local journey, including guided-reset responses, reviews and applied-plan
-          records, plus app-owned recovery copies, backups, avatars and local
-          export files. It keeps purchase ownership and historical preview/usage
+          Reset all data removes the local journey, including guided-reset
+          responses, reviews and applied-plan records, plus app-owned recovery
+          copies, backups, avatars and local export files. It keeps purchase
+          ownership and historical preview/usage
           records. Removing a displayed avatar can leave older app-owned image
           files until reset. Reset does not delete copies exported elsewhere, Apple backups or
           provider records. Earlier Expo reset behavior differs.
