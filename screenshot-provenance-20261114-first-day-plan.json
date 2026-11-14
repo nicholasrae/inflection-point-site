@@ -1,0 +1,20 @@
+{
+  "recorded": "2026-11-14",
+  "status": "Local draft for review. Not published.",
+  "source": "Unreleased working tree after 2026.11.11 (personal first-day plan changes); no version or build number assigned.",
+  "device": "iPhone 18 Pro Max simulator, iOS 27.2, status bar override 9:41",
+  "data": "Fictional sample answers and plan",
+  "access": "Scripted UIJourneyPurchasing fixture compiled only for UI tests. Not an App Store or StoreKit transaction.",
+  "capture": "XCTest attachments from PersonalOnboardingJourneyTests.testPersonalDraftSurvivesRelaunchAndCarriesIntoPaidSetup",
+  "edits": {
+    "images/first-day-plan-20261114.png": "Top 2330 of 2868 rows kept, which leaves out the pinned action bar that shows the fixture's '$14.99 (UI test)' price label; resampled to 780 px wide.",
+    "images/first-quest-dashboard-20261114.png": "Resampled to 780 px wide.",
+    "images/first-evening-synthesis-20261114.png": "Resampled to 780 px wide."
+  },
+  "sha256": {
+    "images/first-day-plan-20261114.png": "49b945a7153d44ecf64ad9dd7e44b016557fc4debb5e8086504692d25996d8be",
+    "images/first-quest-dashboard-20261114.png": "c8b031a85444d8a3f54444f477de94265c2cd8e5f6cf52e590b546edac69dbbe",
+    "images/first-evening-synthesis-20261114.png": "93c189b17d6b8a6f8f51e5dbd94a76197ab5894aa5a13aef3b7c265502c51cc6"
+  },
+  "limits": "These captures do not establish the behaviour of an Apple-distributed binary, real checkout or Restore."
+}
