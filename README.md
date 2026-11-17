@@ -23,11 +23,19 @@ This branch contains the website copy for the planned **2026.11.11** App Store u
 
 **Earlier release record:** On November 3, 2026, authenticated App Store Connect independently showed exact build `831707fb-1773-4d4f-b741-9a5e16b2121d` **Ready for Distribution** and **Lifetime Access v3** (`6767346963`, `inflection_lifetime_v3`) **Approved**. Apple's actual US storefront listing for app `6759310530` and its public lookup independently confirmed version **2026.10.23**, a free download and iOS 26.0 minimum. Build **2026.10.22 (13)** was an external TestFlight beta with the Duo Quests/Synthesis layouts and in-memory draft continuity. TestFlight approval does not establish physical-device QA, production commerce, notification delivery or public App Store availability. Fresh purchase verification remains incomplete and the explicit Restore request remained pending before the root agent quit the normal app; no successful fresh purchase/restore or resolution of historical strict acknowledgement failures is claimed. The October 15 build 6 activation and October 5 listing observations remain historical; see the prior release records for their original scope.
 
-Header, hero, availability FAQ and final-section download CTAs open the verified public App Store destination:
+Header, hero, availability FAQ and final-section download CTAs use the same direct App Store campaign link; the JSON-LD download URL matches:
+
+```text
+https://apps.apple.com/app/id6759310530?pt=1329661&ct=inflection_site_first_day_plan&mt=8
+```
+
+The `pt=1329661` provider token was read from this app's App Store Connect campaign-link generator on November 16, 2026. `ct=inflection_site_first_day_plan` is the website campaign token (30 characters); `mt=8` identifies an app. These optional parameters use Apple's attribution, with no redirect service, new script or analytics upload from this site. Removing the query leaves the working direct fallback:
 
 ```text
 https://apps.apple.com/app/id6759310530
 ```
+
+This is a local draft change. It measures future visits only after publication; it does not label earlier website traffic. Apple generally requires at least 24 hours and five first-time users before a campaign appears, and individual metrics have privacy thresholds. A missing campaign row does not establish zero downloads. Recheck the live app/version release gate above before merging or publishing. See [Apple's campaign-link guide](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links).
 
 Clearly labeled secondary links retain the existing TestFlight beta invitation:
 
