@@ -19,7 +19,7 @@
       rel="icon"
       type="image/png"
       sizes="32x32"
-      href="/images/favicon-32-20261005.png"
+      href="/images/favicon-32-20261123.png"
     />
     <link rel="stylesheet" href="/legal.css?v=20260930-native" />
   </head>
@@ -29,11 +29,11 @@
       <div class="eyebrow">Inflection Point</div>
       <h1>Privacy Policy</h1>
       <p class="meta">
-        Effective October 23, 2026 · Disclosure revision prepared November 20, 2026
+        Effective October 23, 2026 · Disclosure revision prepared November 23, 2026
       </p>
       <aside class="policy-notice" aria-label="Release scope">
         <p>
-          This page describes Inflection Point 2026.11.16 and later, for iPhone with
+          This page describes Inflection Point 2026.11.20 and later, for iPhone with
           iOS 27 or later and iPad with iPadOS 27 or later. Optional Apple Intelligence
           features have additional compatibility requirements. Earlier Expo and
           native versions are identified where their behavior differs.
@@ -308,7 +308,9 @@
           a purchase. Purchase, historical preview/usage and reminder preferences
           are separate and are not included in that journey export. Native import
           replaces this device’s
-          journey after confirmation. Copies you export leave app-controlled
+          journey after confirmation. Before replacing it, the app keeps a
+          separate local copy of the replaced journal on this device until
+          Reset all data. Copies you export leave app-controlled
           storage and remain wherever you save or share them.
         </p>
         <h2>6. Retention, reset and security</h2>
@@ -334,7 +336,10 @@
           full saved history, with no free-tier visibility window. The migration
           reads the legacy journal and retains the original for recovery until
           Reset all data. An unreadable journal is preserved for
-          recovery rather than silently replaced. Real populated-device upgrade
+          recovery rather than silently replaced. If you confirm starting a new
+          journal from the recovery screen, the app moves the unreadable journal
+          and its backup into local archives on the device instead of deleting
+          them. Real populated-device upgrade
           validation remains a release check.
         </p>
         <p>
@@ -346,7 +351,7 @@
         <p>
           Reset all data removes the local journey, including guided-reset
           responses, reviews and applied-plan records, plus app-owned recovery
-          copies, backups, avatars and local export files. It keeps purchase
+          copies, backups, archived journals, avatars and local export files. It keeps purchase
           ownership and historical preview/usage
           records. Removing a displayed avatar can leave older app-owned image
           files until reset. Reset does not delete copies exported elsewhere, Apple backups or

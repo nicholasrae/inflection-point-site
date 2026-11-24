@@ -1,0 +1,25 @@
+{
+  "recorded": "2026-11-23",
+  "status": "Local draft for review. Not published.",
+  "source": "Branch claude/next-version-release at 6c679679, which has the same app code and icon as the archived Build 27 source b15c4a53 (2026.11.20). Captured November 21, 2026 for the owner-approved App Store screenshot set.",
+  "device": "iPhone 17 Pro simulator, iOS 27.2, dark appearance, status bar override 9:41",
+  "data": "Fictional sample answers and plan (goal 'Walk comfortably for thirty minutes.', quest 'Walk around the block after lunch.', question 'What made it easier to get out the door?')",
+  "access": "Scripted UIJourneyPurchasing fixture compiled only for UI tests (IP_NATIVE_UI_TESTS). Not an App Store or StoreKit transaction.",
+  "capture": "Raw XCTest captures in /Users/nickrae/Documents/InflectionPoint-Releases/AppStoreScreenshots-20261121/raw/iphone (01, 02, 03); harness and logs in that folder's evidence/.",
+  "edits": {
+    "images/first-day-plan-20261123.png": "raw/iphone/01.png: top 2110 of 2622 rows kept, which leaves out the Continue to Lifetime Access bar and the fixture's '$14.99 (UI test)' price line; resampled to 780 px wide.",
+    "images/first-quest-dashboard-20261123.png": "raw/iphone/02.png resampled to 780 px wide.",
+    "images/first-evening-synthesis-20261123.png": "raw/iphone/03.png resampled to 780 px wide."
+  },
+  "rawSha256": {
+    "raw/iphone/01.png": "1a10a101f2aee7392668a6f829ff90443720079e19bd06c8ff234806f55be47b",
+    "raw/iphone/02.png": "d492835307ef7f5900c0e0fdd7b87d94002e45d56da4e959e4ce7c762c70436b",
+    "raw/iphone/03.png": "3de51ded0f0ceac55aed03d9d5f66257bde81c7eaefdea22ba94dbd66cd5853f"
+  },
+  "sha256": {
+    "images/first-day-plan-20261123.png": "d32c70a3659e39c15ea0e482383829448a348fa55dd913e1ba79ffeaf03d1356",
+    "images/first-quest-dashboard-20261123.png": "e090ae0b8a7abe53ca00383ed84ef4e0def55ebfe58da66faaa67031c593401d",
+    "images/first-evening-synthesis-20261123.png": "75b520e3bfc4ee696819fcdb1f7e83f8ab0506d4522bad87793cb86290f801c3"
+  },
+  "limits": "These captures do not establish the behaviour of the Apple-distributed binary, real checkout or Restore."
+}
