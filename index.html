@@ -5,7 +5,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'sha256-G5pIB/Nh4iI3Jps/z6EvfxaMBKIgOFYIriKdkGutp/4='; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+      content="default-src 'none'; script-src 'sha256-Drqvv1GPTQPa0F0OBfUTRI2fiJL8cxnnYZWBjD/eYGo=' 'sha256-7qEkEyBgtklMeEh5gWbXMv+u2cxadbLArVzQkmn1rAw='; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080807" />
@@ -84,7 +84,80 @@
         "description": "A guided reset and daily practice for iPhone and iPad. Download free and edit a goal, first quest and evening reflection prompt before purchase. One-time Lifetime Access is required to save your plan to the journal and use the full protocol.",
         "url": "https://inflectionpoint.me/",
         "downloadUrl": "https://apps.apple.com/app/id6759310530?pt=1329661&ct=inflection_site_first_day_plan&mt=8",
-        "image": "https://inflectionpoint.me/images/social-card-20261123.png"
+        "image": "https://inflectionpoint.me/images/social-card-20261123.png",
+        "publisher": {
+          "@type": "Person",
+          "name": "Nick Rae",
+          "sameAs": [
+            "https://nickrae.net",
+            "https://x.com/nickrae"
+          ]
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "url": "https://inflectionpoint.me/",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which devices are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The app supports iPhone with iOS 27 or later and iPad with iPadOS 27 or later. Manual planning, the guided reset and Quick Log work without Apple Intelligence. Optional AI features have additional hardware, language, region and availability requirements, described below."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the iPhone Duo update available?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The current App Store release includes unfolded layouts for Quests and Synthesis. The Quests and Synthesis promo uses genuine build 13 simulator screens composited into folding footage. Open Quests and Synthesis drafts stay in memory until you save and can be lost if the app terminates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to older reflections?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The lifetime purchase includes your full saved reflection history. Older saved entries remain on your device. Earlier Expo versions could delete older entries; upgrading cannot recover entries already removed. See the Privacy Policy for version differences."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What’s in a journey export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The release provides complete JSON export of your journal, including guided reset responses, daytime check-ins, reviewed plans and the saved first-day reflection prompt. It includes an embedded avatar when present. Export and recovery of existing data remain available without a purchase. Purchase, historical preview/usage and reminder preferences are separate. Earlier Expo exports were partial; see the Privacy Policy for version differences."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to use AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The guided reset and Quick Log are written by you; no AI is required. The native release uses Apple Intelligence for an optional daily debrief on your device, with no cloud debrief fallback. It requires an eligible iPhone or iPad, supported language and region, Apple Intelligence enabled, and the model ready. Use Quick Log when it is unavailable.\n\nOptional avatars use Apple’s system Image Playground after you agree to share the identity text you select. Apple manages availability and usage limits. On iOS 27 and iPadOS 27, image generation uses Apple’s Private Cloud Compute and requires internet access. You can also choose a photo or take one with the camera. Read the Privacy Policy before sharing information."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I restore a lifetime purchase?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose Restore purchases on the Lifetime Access screen, or in Settings if you already have access. Use the Apple account that owns the eligible lifetime purchase. Purchase and restore require Apple’s services."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I send beta feedback?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open Inflection Point in the TestFlight app and choose Send Beta Feedback. Share what felt useful, confusing or broken; include your device model, iOS or iPadOS version and steps to reproduce an issue. You can also contact the developer below.\n\nSettings also lets you preview and share a local support report. Review it before sending; sharing is your choice. Read the Privacy Policy for what the report includes and the diagnostic controls available."
+            }
+          }
+        ]
       }
     </script>
   </head>
@@ -94,10 +167,11 @@
       <div class="wrap header-inner">
         <a class="brand" href="/" aria-label="Inflection Point home">
           <img
-            src="/images/brand-icon-20261123.png"
+            src="/images/brand-icon-20261123.webp"
             alt=""
             width="34"
             height="34"
+            loading="lazy"
           />
           <span translate="no">Inflection Point</span>
         </a>
@@ -178,7 +252,7 @@
             >
               <img
                 class="hero-screen"
-                src="/images/first-day-plan-20261123.png"
+                src="/images/first-day-plan-20261123.webp"
                 width="780"
                 height="1364"
                 loading="eager"
@@ -243,14 +317,14 @@
           <div class="first-day-shots">
             <figure>
               <a class="screenshot-link" href="/images/first-quest-dashboard-20261123.png" aria-label="View first-day Dashboard screenshot at full size">
-                <img src="/images/first-quest-dashboard-20261123.png" width="780" height="1696" loading="lazy" decoding="async"
+                <img src="/images/first-quest-dashboard-20261123.webp" width="780" height="1696" loading="lazy" decoding="async"
                   alt="Dashboard after a scripted test purchase, opening on the first-day card with the chosen quest and tonight’s question, using fictional sample data." />
               </a>
               <figcaption>Your first quest, first on Dashboard</figcaption>
             </figure>
             <figure>
               <a class="screenshot-link" href="/images/first-evening-synthesis-20261123.png" aria-label="View first evening reflection screenshot at full size">
-                <img src="/images/first-evening-synthesis-20261123.png" width="780" height="1696" loading="lazy" decoding="async"
+                <img src="/images/first-evening-synthesis-20261123.webp" width="780" height="1696" loading="lazy" decoding="async"
                   alt="Synthesis Quick Log on setup day with tonight’s question and its writing field above the alignment sliders, using fictional sample data." />
               </a>
               <figcaption>Tonight’s question, first in Synthesis</figcaption>
@@ -1035,10 +1109,11 @@
       <div class="wrap footer-inner">
         <a class="brand" href="/" aria-label="Inflection Point home"
           ><img
-            src="/images/brand-icon-20261123.png"
+            src="/images/brand-icon-20261123.webp"
             alt=""
             width="30"
             height="30"
+            loading="lazy"
           /><span translate="no">Inflection Point</span></a
         >
         <nav aria-label="Footer navigation">

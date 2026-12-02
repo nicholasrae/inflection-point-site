@@ -1,0 +1,11 @@
+# Inflection Point
+
+> Inflection Point is a guided reset and daily planning practice for iPhone and iPad. Answer two questions to build a first-day plan with a goal, one action and one evening reflection prompt.
+
+Developed by Nick Rae.
+
+## Official links
+
+- [App Store](https://apps.apple.com/us/app/inflection-point/id6759310530): Download Inflection Point for iPhone and iPad.
+- [Support](https://nickrae.net/inflection/support.html): Get help using Inflection Point.
+- [Privacy Policy](https://inflectionpoint.me/privacy.html): Read how Inflection Point handles journal data, diagnostics and optional features.
