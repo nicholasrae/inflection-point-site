@@ -129,6 +129,7 @@ h3 {
   gap: 28px;
 }
 .brand {
+  --brand-icon-size: 34px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -141,6 +142,8 @@ h3 {
 }
 .brand img {
   flex: none;
+  width: var(--brand-icon-size);
+  height: var(--brand-icon-size);
   border-radius: 9px;
 }
 .site-header nav {
@@ -833,6 +836,9 @@ h3 {
 .site-footer {
   border-top: 1px solid var(--line);
   padding-block: 28px;
+}
+.site-footer .brand {
+  --brand-icon-size: 30px;
 }
 .footer-inner {
   display: flex;
