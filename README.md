@@ -95,11 +95,11 @@ Current legal copy corrects known behavior claims and distinguishes earlier Expo
 
 ## Security metadata maintenance
 
-All twelve HTML pages place `no-referrer` and CSP metadata immediately after charset. CSP permits same-origin CSS/images/fonts and blocks connections, forms, frames, objects and base-URL changes. The homepage additionally permits same-origin video via `media-src 'self'`. Eleven pages prohibit scripts; the homepage permits only its exact JSON-LD hash. No inline style exception or external runtime script is needed.
+All twelve HTML pages place `no-referrer` and CSP metadata immediately after charset. CSP permits same-origin CSS/images/fonts and blocks connections, forms, frames, objects and base-URL changes. The homepage additionally permits same-origin video via `media-src 'self'`. Eleven pages prohibit scripts; the homepage permits only the exact hashes of its SoftwareApplication and FAQPage JSON-LD blocks. No inline style exception or external runtime script is needed.
 
-The homepage uses `styles.css?v=20261022-duo-promo13`; the 404 page retains its existing cache token because its presentation is unchanged. Legal pages retain `legal.css?v=20260930-native` because that stylesheet is unchanged. Advance the homepage query token when its styles change so returning visitors request the current CSS; retain the correct `styles.css` or `legal.css` file for each page. Resource checks should resolve the URL pathname independently of its query string.
+The homepage uses `styles.css?v=20261202-image-sizing`; the 404 page retains its existing cache token because its presentation is unchanged. Legal pages retain `legal.css?v=20260930-native` because that stylesheet is unchanged. Advance the homepage query token when its styles change so returning visitors request the current CSS; retain the correct `styles.css` or `legal.css` file for each page. Resource checks should resolve the URL pathname independently of its query string.
 
-Changing JSON-LD bytes, including whitespace, requires replacing the homepage `script-src` digest. Calculate it from the exact body:
+Changing a JSON-LD block, including its whitespace, requires replacing its digest in the homepage `script-src` directive. Calculate both digests from the exact block bodies:
 
 ```sh
 python3 - <<'PY'
@@ -107,9 +107,10 @@ import base64, hashlib, re
 from pathlib import Path
 html = Path('index.html').read_bytes()
 blocks = re.findall(rb'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script\s*>', html, re.S | re.I)
-if len(blocks) != 1:
-    raise SystemExit('Expected one JSON-LD block; review script inventory.')
-print('sha256-' + base64.b64encode(hashlib.sha256(blocks[0]).digest()).decode())
+if len(blocks) != 2:
+    raise SystemExit('Expected two JSON-LD blocks; review script inventory.')
+for block in blocks:
+    print('sha256-' + base64.b64encode(hashlib.sha256(block).digest()).decode())
 PY
 ```
 
