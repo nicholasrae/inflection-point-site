@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "version": "2026.11.20",
+  "build": 27,
+  "buildSource": "b15c4a5344f571d2490643e24411a32c905489f6",
+  "captures": {
+    "existing": {
+      "date": "2026-11-21",
+      "revision": "6c679679",
+      "archiveSourceDiff": "Only native/verification/storekit-release-candidate.json differed.",
+      "runtime": "iOS 27.2",
+      "method": "Raw XCTest captures with fictional sample data and a UI-test access fixture.",
+      "evidence": "AppStoreScreenshots-20261121/raw"
+    },
+    "current": {
+      "date": "2026-12-02",
+      "revision": "b15c4a5344f571d2490643e24411a32c905489f6",
+      "toolchain": "Xcode 27.2 (27B52)",
+      "runtime": "iOS 27.2 (24B8117 iPhone; 24B91016s Duo)",
+      "method": "Normal simulator build, fictional journal and preserved local test grant. Saved the reflection and both guided plans in the app.",
+      "simulatorAppearance": "Dark, 9:41 status bar"
+    }
+  },
+  "assets": {
+    "build27-iphone-dashboard": {
+      "device": "iPhone 17 Pro",
+      "captureSource": "existing",
+      "raw": "raw/iphone/02.png",
+      "width": 1206,
+      "height": 2622,
+      "png": {
+        "path": "images/build27-iphone-dashboard.png",
+        "bytes": 315831,
+        "sha256": "d492835307ef7f5900c0e0fdd7b87d94002e45d56da4e959e4ce7c762c70436b"
+      },
+      "webp": {
+        "path": "images/build27-iphone-dashboard.webp",
+        "bytes": 104840,
+        "sha256": "af257a6201c3a56f9c4b5b1430fb2e1f68eb714420c6e3aa80b6d5025277a6ff"
+      }
+    },
+    "build27-iphone-quests": {
+      "device": "iPhone 17 Pro",
+      "captureSource": "existing",
+      "raw": "raw/iphone/04.png",
+      "width": 1206,
+      "height": 2622,
+      "png": {
+        "path": "images/build27-iphone-quests.png",
+        "bytes": 272887,
+        "sha256": "f3b588aa9d5efb3a9fd0d0bd7c70661e1baa027599a2dab09b0d00295f40159d"
+      },
+      "webp": {
+        "path": "images/build27-iphone-quests.webp",
+        "bytes": 92546,
+        "sha256": "d6b2aef4f99764ffe7e755f3f98575637ad7c5f01eabb3d1e6667cd52c48acc0"
+      }
+    },
+    "build27-iphone-synthesis": {
+      "device": "iPhone 17 Pro",
+      "captureSource": "existing",
+      "raw": "raw/iphone/03.png",
+      "width": 1206,
+      "height": 2622,
+      "png": {
+        "path": "images/build27-iphone-synthesis.png",
+        "bytes": 267420,
+        "sha256": "3de51ded0f0ceac55aed03d9d5f66257bde81c7eaefdea22ba94dbd66cd5853f"
+      },
+      "webp": {
+        "path": "images/build27-iphone-synthesis.webp",
+        "bytes": 113472,
+        "sha256": "4ad8256f8343078da9477baca91952a5a4fd0bf070177d9abe1305928e75caf0"
+      }
+    },
+    "build27-iphone-identity": {
+      "device": "iPhone 17 Pro",
+      "captureSource": "existing",
+      "raw": "raw/iphone/05.png",
+      "width": 1206,
+      "height": 2622,
+      "png": {
+        "path": "images/build27-iphone-identity.png",
+        "bytes": 291489,
+        "sha256": "5a7c3e99f31bc02ad826e2035a5e1b8d449d52e29000a3738b22ca675ae9f04f"
+      },
+      "webp": {
+        "path": "images/build27-iphone-identity.webp",
+        "bytes": 97800,
+        "sha256": "33da0e3d037b646441592845f56bdfd3c9fb9648b8981f38205db3349d3982af"
+      }
+    },
+    "build27-ipad-dashboard": {
+      "device": "iPad Pro 13-inch (M5)",
+      "captureSource": "existing",
+      "raw": "raw/ipad/02.png",
+      "width": 2064,
+      "height": 2752,
+      "png": {
+        "path": "images/build27-ipad-dashboard.png",
+        "bytes": 333076,
+        "sha256": "e7d00c80072d22def9584dcfded5b76e91422d3d76d565147455ab73d0fd0808"
+      },
+      "webp": {
+        "path": "images/build27-ipad-dashboard.webp",
+        "bytes": 84438,
+        "sha256": "98819606a141f63b6838793c0d2d0f3520d25bab0ef9ea4e1c3c5d24051dc464"
+      }
+    },
+    "build27-ipad-quests": {
+      "device": "iPad Pro 13-inch (M5)",
+      "captureSource": "existing",
+      "raw": "raw/ipad/04.png",
+      "width": 2064,
+      "height": 2752,
+      "png": {
+        "path": "images/build27-ipad-quests.png",
+        "bytes": 223603,
+        "sha256": "9a43992754eb5552f5a428779b0928a29a73cbd2eca4edb80548d0c60ae96fb0"
+      },
+      "webp": {
+        "path": "images/build27-ipad-quests.webp",
+        "bytes": 54678,
+        "sha256": "285401b9026b4aecfd940d784e238fdb9024277aca63145b7021dae33371caf8"
+      }
+    },
+    "build27-iphone-guided-plan": {
+      "device": "iPhone 18 Pro",
+      "captureSource": "current",
+      "raw": "simctl screenshot",
+      "width": 1206,
+      "height": 2622,
+      "png": {
+        "path": "images/build27-iphone-guided-plan.png",
+        "bytes": 700774,
+        "sha256": "c6409ea1337ac12f1d2778aaff5064f60be144b9f0fff08583955f5c89484046"
+      },
+      "webp": {
+        "path": "images/build27-iphone-guided-plan.webp",
+        "bytes": 334874,
+        "sha256": "3341312c29c27b26f784e7e8c621489505b74062ab6f0f5d378cbc35de1a2717"
+      }
+    },
+    "build27-duo-daytime-reflection": {
+      "device": "iPhone Duo (folded)",
+      "captureSource": "current",
+      "raw": "simctl screenshot",
+      "width": 1398,
+      "height": 2034,
+      "png": {
+        "path": "images/build27-duo-daytime-reflection.png",
+        "bytes": 344690,
+        "sha256": "392508e0e2fa76adccaa94f062c38904f505f63a0c045fc09022c29074c5f8c7"
+      },
+      "webp": {
+        "path": "images/build27-duo-daytime-reflection.webp",
+        "bytes": 93060,
+        "sha256": "cdd0b19197e55039b0f6429c66184301a81ea414c77abe7972da74fa6343b953"
+      }
+    },
+    "build27-duo-guided-plan": {
+      "device": "iPhone Duo (folded)",
+      "captureSource": "current",
+      "raw": "simctl screenshot",
+      "width": 1398,
+      "height": 2034,
+      "png": {
+        "path": "images/build27-duo-guided-plan.png",
+        "bytes": 329864,
+        "sha256": "cc6f9853bbd2adc6ad601d633ec930e8dd8915bbfda7bfc8b9b2d0a0148e07d5"
+      },
+      "webp": {
+        "path": "images/build27-duo-guided-plan.webp",
+        "bytes": 80734,
+        "sha256": "0defb489e28b092fe58270ccc9b7b5230ef7249418ee07f1c6b174b18c751dc1"
+      }
+    },
+    "build27-duo-quests": {
+      "device": "iPhone Duo (unfolded)",
+      "captureSource": "current",
+      "raw": "Device Hub screenshot",
+      "width": 2853,
+      "height": 2007,
+      "png": {
+        "path": "images/build27-duo-quests.png",
+        "bytes": 495057,
+        "sha256": "3705952f3c85aa7cb71ae71e44b0fef966abc5b8fb5318894d42786be6b9b6b0"
+      },
+      "webp": {
+        "path": "images/build27-duo-quests.webp",
+        "bytes": 119316,
+        "sha256": "afd1ab3057ee653855491dd36235933d236672ec4be889819de7bfec465a1f5a"
+      }
+    },
+    "build27-duo-synthesis": {
+      "device": "iPhone Duo (unfolded)",
+      "captureSource": "current",
+      "raw": "Device Hub screenshot",
+      "width": 2853,
+      "height": 2007,
+      "png": {
+        "path": "images/build27-duo-synthesis.png",
+        "bytes": 414436,
+        "sha256": "c371381f34ce06d1bf22270220750548ad40d2258338df0402592a3d1e4fdaf1"
+      },
+      "webp": {
+        "path": "images/build27-duo-synthesis.webp",
+        "bytes": 103650,
+        "sha256": "3eb92385f7a080e9d2185acd194404171fad99352f6158dd8993468f8324965c"
+      }
+    }
+  },
+  "notes": "Original PNGs are preserved. Lossless WebP previews match decoded pixels. Captures do not show an Apple-distributed binary or verify purchases or Restore. The separate Build 13 Duo film has its own provenance."
+}

@@ -51,13 +51,13 @@ The app is **free to download**. Before purchase, you can draft your starting po
 
 The guided reset moves through eight morning prompts, daytime pattern check-ins and an evening plan the user reviews before choosing **Create my plan**. It uses the user's own writing and does not require Apple Intelligence. Build 27 supports iOS 27 and iPadOS 27 or later.
 
-The hero shows Dashboard, the reset section shows a saved guided plan, and the four-screen iPhone gallery follows Dashboard, Quests, Synthesis and Identity. A second gallery shows native iPad layouts. These are genuine simulator captures from the frozen uploaded build 11 source with fictional sample data and scripted test-only access. They do not establish execution of the Apple-distributed binary, physical-device behavior, real purchases or AI generation. Original PNGs and lossless WebP alternatives are linked at full size; no crops, resizing, retouching or generated UI are used. See `screenshot-provenance-20261021.json` for exact source, device and asset hashes. The October 5 and September captures and their manifests remain historical. The seven current PNGs total 2,396,186 bytes; lossless WebP totals 883,932 bytes (63.1% less). Decoded RGBA pixels match every original.
+The hero shows the editable first-day plan, and the reset section shows a saved guided plan. The iPhone and iPad galleries show Build 27 on simulators with fictional journals. Each gallery image has a lossless WebP preview and a full-size original PNG. See `screenshot-provenance-20261202-build27-gallery.json` for source revisions, devices and image hashes.
 
 ### iPhone Duo Quests and Synthesis promo
 
-The Duo section adds the reviewed 10-second Quests/Synthesis film and two genuine unfolded **2026.10.22 (13)** simulator captures. Native video controls start playback only on request; `preload="none"` avoids downloading the film on page load. The silent film uses separate simulator stills composited into folding footage and is labeled and credited accordingly. It does not demonstrate Inflection Point running continuously on a physical device or prove folding, caret or draft continuity. The current four tabs and lifetime-only policy are unchanged.
+The Duo gallery shows Build 27 in both postures. The unfolded captures show Quests and Synthesis. The folded captures show a saved daytime reflection and guided plan.
 
-Build 13 was approved for external TestFlight. The FAQ explains that open Quests and Synthesis drafts stay in memory until saved and can be lost on termination. Build 12 guided-reset captures and their original provenance remain intact below the new preview; build 11 iPhone/iPad captures remain unchanged. See `promo-provenance-20261022-build13.json` for media hashes, version and capture scope. Full source-footage provenance and the local creative-review record remain in the owner's release artifacts; no reuse license or endorsement is asserted by this page.
+The separate 10-second film combines Build 13 simulator screens with folding footage. Native video controls start playback on request, and `preload="none"` defers loading the film. See `promo-provenance-20261022-build13.json` for its media hashes and capture scope.
 
 Media inspection and browser preview checks are separate from app tests, physical-device QA and verified commerce.
 
