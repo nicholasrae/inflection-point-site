@@ -265,7 +265,9 @@
     return { laid: laid, total: total };
   }
 
-  function drawBlocks(ctx, layout, x, y) {
+  /** Draws laid-out blocks from (x, y). With `centre`, x is the column's centre line. */
+  function drawBlocks(ctx, layout, x, y, centre) {
+    ctx.textAlign = centre ? "center" : "left";
     layout.laid.forEach(function (item) {
       var b = item.b;
       ctx.font = "700 " + b.kickerSize + "px " + SANS;
@@ -283,6 +285,7 @@
       });
       y += b.after;
     });
+    ctx.textAlign = "left";
   }
 
   function planBlocks(sizes) {
@@ -335,24 +338,27 @@
   }
 
   /**
-   * iPhone Lock Screen (1179 × 2556, 6.1-inch Pro class). The top third is left
-   * empty for the date, clock and widgets; the bottom stays clear of the
-   * flashlight and camera buttons and notifications.
+   * iPhone Lock Screen wallpaper at the iPhone 17 Pro's native 1206 × 2622.
+   * Tested on December 3, 2026: iOS's default Lock Screen fit zooms the image
+   * slightly, cropping the sides, and a full widget row reaches well below the
+   * clock. So the plan is a narrow centred column (about 19% clear on each
+   * side) that starts at 50% of the height, with the mark below the text, and
+   * everything ends above the flashlight and camera buttons.
    */
   function drawWallpaper(canvas) {
-    var ctx = canvas.getContext("2d"), W = canvas.width, H = canvas.height, M = 112;
+    var ctx = canvas.getContext("2d"), W = canvas.width, H = canvas.height;
+    var side = Math.round(W * 0.19), column = W - 2 * side, cx = W / 2;
     ctx.fillStyle = COLORS.bg; ctx.fillRect(0, 0, W, H);
-    var glow = ctx.createRadialGradient(W * 0.5, H * 0.62, 0, W * 0.5, H * 0.62, W);
+    var glow = ctx.createRadialGradient(cx, H * 0.64, 0, cx, H * 0.64, W);
     glow.addColorStop(0, "rgba(255,184,0,0.07)"); glow.addColorStop(1, "rgba(255,184,0,0)");
     ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-    var bandTop = 1080, bandBottom = 2120;
-    var markSize = 92, markGap = 58;
-    var layout = layoutBlocks(ctx, planBlocks({ goal: 60, quest: 52, question: 50, kicker: 28, kickerGap: 18, after: 56 }),
-      W - 2 * M, bandBottom - bandTop - markSize - markGap, 1.18);
-    // Centre mark + plan in the band between the widgets and the bottom controls.
-    var blockTop = bandTop + Math.max(0, (bandBottom - bandTop - markSize - markGap - layout.total) / 2);
-    drawMark(ctx, M - 8, blockTop, markSize, COLORS.bg, 0.95);
-    drawBlocks(ctx, layout, M, blockTop + markSize + markGap);
+    var bandTop = Math.round(H * 0.50), bandBottom = Math.round(H * 0.80);
+    var markSize = 72, markGap = 44;
+    var layout = layoutBlocks(ctx, planBlocks({ goal: 50, quest: 42, question: 40, kicker: 24, kickerGap: 14, after: 40 }),
+      column, bandBottom - bandTop - markGap - markSize, 1.12);
+    var blockTop = bandTop + Math.max(0, (bandBottom - bandTop - markGap - markSize - layout.total) / 2);
+    drawBlocks(ctx, layout, cx, blockTop, true);
+    drawMark(ctx, cx - markSize / 2, blockTop + layout.total + markGap, markSize, COLORS.bg, 0.9);
   }
 
   /** Redraws both previews. Synchronous (a few milliseconds), so it also works in background tabs. */
