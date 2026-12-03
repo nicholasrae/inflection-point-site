@@ -139,6 +139,8 @@
   }
 
   function renderPlan() {
+    var copyStatus = $("copy-status");
+    if (copyStatus) copyStatus.textContent = "";
     $("plan-goal").textContent = state.goal;
     $("plan-quest").textContent = state.quest;
     $("plan-question").textContent = state.question;
@@ -462,6 +464,36 @@
     }, "image/png");
   }
 
+  // ---- Copy plan text -------------------------------------------------------
+  function planText() {
+    return "1-year goal: " + state.goal + "\nToday's quest: " + state.quest + "\nTonight's question: " + state.question;
+  }
+  function copyWithSelection(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.className = "copy-buffer";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    area.remove();
+    return ok;
+  }
+  function copyPlan() {
+    closeEditors();
+    var text = planText(), status = $("copy-status");
+    function done(ok) {
+      status.textContent = ok ? "Copied. Paste it when you build your plan in the app."
+        : "Couldn't copy here. Select the plan text above instead.";
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(copyWithSelection(text)); });
+    } else {
+      done(copyWithSelection(text));
+    }
+  }
+
   // ---- Wiring ---------------------------------------------------------------
   function init() {
     renderAreas();
@@ -492,6 +524,7 @@
     });
     $("swap-quest").addEventListener("click", swapQuest);
     $("save-panel-close").addEventListener("click", hideSavePanel);
+    $("copy-plan").addEventListener("click", copyPlan);
     $("download-card").addEventListener("click", function () { download("card", "inflection-point-reset-card.png"); });
     $("download-wallpaper").addEventListener("click", function () { download("wallpaper", "inflection-point-lock-screen.png"); });
     Object.keys(FIELDS).forEach(function (field) {

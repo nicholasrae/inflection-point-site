@@ -38,10 +38,10 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-20261123.png" />
     <link rel="preload" href="/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css?v=20261203-reset-link" />
-    <link rel="stylesheet" href="/reset/reset.css?v=20261203" />
+    <link rel="stylesheet" href="/reset/reset.css?v=20261203-bridge" />
     <script src="/reset/suggester.js?v=20261203" defer></script>
     <script src="/reset/starters.js?v=20261203" defer></script>
-    <script src="/reset/reset.js?v=20261203-wallpaper" defer></script>
+    <script src="/reset/reset.js?v=20261203-bridge" defer></script>
   </head>
   <body id="top" class="reset-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -52,7 +52,7 @@
           <span translate="no">Inflection Point</span>
         </a>
         <a
-          class="button button-small"
+          class="button button-small button-outline"
           href="https://apps.apple.com/app/id6759310530?pt=1329661&amp;ct=inflection_site_reset_tool&amp;mt=8"
           >Get the app <span aria-hidden="true">↗</span></a
         >
@@ -181,6 +181,11 @@
             </div>
           </article>
 
+          <div class="plan-copy">
+            <button type="button" class="button button-ghost" id="copy-plan">Copy plan text</button>
+            <p class="reset-hint" id="copy-status" aria-live="polite"></p>
+          </div>
+
           <div class="reset-downloads">
             <h3 class="reset-subhead">Keep it where you'll see it</h3>
             <div class="download-grid">
@@ -192,10 +197,22 @@
                 </figcaption>
               </figure>
               <figure class="download-item">
-                <canvas id="preview-wallpaper" class="download-preview download-preview-tall" width="1206" height="2622" aria-label="Preview of your Lock Screen wallpaper"></canvas>
+                <div class="preview-frame">
+                  <canvas id="preview-wallpaper" class="download-preview download-preview-tall" width="1206" height="2622" aria-label="Preview of your Lock Screen wallpaper"></canvas>
+                  <!-- Preview only: where iOS puts the date, clock and widgets. Never drawn into the PNG. -->
+                  <svg class="lock-guide" viewBox="0 0 1206 2622" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <rect x="403" y="262" width="400" height="44" rx="22" fill="#ffffff" fill-opacity="0.14" />
+                    <text x="603" y="610" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-size="300" font-weight="700" fill="#ffffff" fill-opacity="0.16">9:41</text>
+                    <rect x="223" y="690" width="370" height="170" rx="40" fill="#ffffff" fill-opacity="0.1" />
+                    <circle cx="713" cy="775" r="85" fill="#ffffff" fill-opacity="0.1" />
+                    <circle cx="898" cy="775" r="85" fill="#ffffff" fill-opacity="0.1" />
+                    <circle cx="210" cy="2405" r="75" fill="#ffffff" fill-opacity="0.08" />
+                    <circle cx="996" cy="2405" r="75" fill="#ffffff" fill-opacity="0.08" />
+                  </svg>
+                </div>
                 <figcaption>
                   <button type="button" class="button button-ghost" id="download-wallpaper">Download Lock Screen wallpaper</button>
-                  <span>PNG · 1206 × 2622 · leaves room for the clock and widgets</span>
+                  <span>PNG · 1206 × 2622 · the faint clock and widgets show where iOS places them and aren't in the image</span>
                 </figcaption>
               </figure>
             </div>
@@ -220,8 +237,8 @@
             <p class="reset-fineprint">
               Free to download and to build your plan in the app. Saving it and using the daily practice needs
               <strong>Lifetime Access: US$14.99 once</strong> in the US (Apple shows your local price). No
-              subscription, no account. Requires iOS 27 or later on iPhone and iPadOS 27 or later on iPad. This
-              page doesn't send your plan to the app; you'll answer the two questions again there.
+              subscription, no account. Requires iOS 27 or later on iPhone and iPadOS 27 or later on iPad. Copy
+              your plan to reuse the wording when you build it in the app.
             </p>
           </aside>
 

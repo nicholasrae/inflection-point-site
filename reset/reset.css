@@ -329,6 +329,30 @@ h2.reset-display {
   border-color: var(--amber);
 }
 
+/* Header: an outlined "Get the app" so the reset's own buttons lead. */
+.reset-page .site-header .button-outline {
+  background: transparent;
+  color: var(--amber);
+  border-color: var(--amber);
+}
+.reset-page .site-header .button-outline:hover {
+  background: rgba(255, 184, 0, 0.1);
+  color: var(--amber);
+  border-color: var(--amber);
+}
+
+/* Copy plan text */
+.plan-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px !important;
+}
+.plan-copy .reset-hint {
+  margin: 0;
+}
+
 /* Downloads */
 .reset-downloads {
   margin-top: 40px !important;
@@ -357,6 +381,16 @@ h2.reset-display {
 }
 .download-preview-tall {
   border-radius: 22px;
+}
+.preview-frame {
+  position: relative;
+}
+.lock-guide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 .download-item figcaption {
   display: grid;
@@ -465,7 +499,7 @@ h2.reset-display {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .download-preview-tall {
+  .preview-frame {
     width: 72%;
     margin-inline: auto;
   }
@@ -475,6 +509,11 @@ h2.reset-display {
   .button-ghost {
     font-size: 0.88rem;
   }
+}
+.copy-buffer {
+  position: fixed;
+  top: -1000px;
+  opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
