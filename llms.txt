@@ -7,5 +7,6 @@ Developed by Nick Rae.
 ## Official links
 
 - [App Store](https://apps.apple.com/us/app/inflection-point/id6759310530): Download Inflection Point for iPhone and iPad.
+- [First-Day Reset](https://inflectionpoint.me/reset/): A free three-minute reset in the browser. Two questions produce a first-day plan, a Reset Card and a Lock Screen wallpaper. Nothing typed is sent anywhere.
 - [Support](https://nickrae.net/inflection/support.html): Get help using Inflection Point.
 - [Privacy Policy](https://inflectionpoint.me/privacy.html): Read how Inflection Point handles journal data, diagnostics and optional features.

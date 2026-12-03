@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080807" />
+    <meta name="color-scheme" content="dark" />
+    <title>First-Day Reset — Inflection Point</title>
+    <meta
+      name="description"
+      content="A free three-minute reset in your browser. Answer two questions and get a first-day plan: one goal, one small action for today and one question for tonight. Nothing you type leaves the page."
+    />
+    <link rel="canonical" href="https://inflectionpoint.me/reset/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://inflectionpoint.me/reset/" />
+    <meta property="og:title" content="The First-Day Reset" />
+    <meta
+      property="og:description"
+      content="Two questions, three minutes, one plan for today. Free, in your browser, nothing sent anywhere."
+    />
+    <meta property="og:image" content="https://inflectionpoint.me/images/social-card-20261123.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Inflection Point. Stop repeating yesterday. Define, act, reflect." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The First-Day Reset" />
+    <meta
+      name="twitter:description"
+      content="Two questions, three minutes, one plan for today. Free, in your browser, nothing sent anywhere."
+    />
+    <meta name="twitter:image" content="https://inflectionpoint.me/images/social-card-20261123.png" />
+    <link rel="icon" type="image/png" href="/images/favicon-32-20261123.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-20261123.png" />
+    <link rel="preload" href="/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=20261203-reset-link" />
+    <link rel="stylesheet" href="/reset/reset.css?v=20261203" />
+    <script src="/reset/suggester.js?v=20261203" defer></script>
+    <script src="/reset/starters.js?v=20261203" defer></script>
+    <script src="/reset/reset.js?v=20261203" defer></script>
+  </head>
+  <body id="top" class="reset-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Inflection Point home">
+          <img src="/images/brand-icon-20261123.webp" alt="" width="128" height="128" loading="eager" />
+          <span translate="no">Inflection Point</span>
+        </a>
+        <a
+          class="button button-small"
+          href="https://apps.apple.com/app/id6759310530?pt=1329661&amp;ct=inflection_site_reset_tool&amp;mt=8"
+          >Get the app <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1" class="reset-main">
+      <div class="reset-wrap">
+        <!-- Intro -->
+        <section class="reset-step" id="step-intro" aria-labelledby="intro-heading">
+          <svg class="reset-mark" viewBox="112 112 800 800" role="img" aria-label="Inflection Point mark">
+            <defs>
+              <linearGradient id="mark-gradient" gradientUnits="userSpaceOnUse" x1="200" y1="820" x2="830" y2="210">
+                <stop offset="0" stop-color="#FFAD00" />
+                <stop offset="0.5" stop-color="#FFD64D" />
+                <stop offset="1" stop-color="#FFF7E6" />
+              </linearGradient>
+              <mask id="mark-knockout" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+                <rect x="0" y="0" width="1024" height="1024" fill="#fff" />
+                <circle cx="526" cy="516" r="83.79" fill="#000" />
+              </mask>
+            </defs>
+            <g transform="translate(512 512) scale(1.08) translate(-512 -512)">
+              <path
+                d="M182 808 C465 808 481 659.1 526 516 C571 372.9 595 220 840 220"
+                fill="none"
+                stroke="url(#mark-gradient)"
+                stroke-width="57"
+                stroke-linecap="round"
+                mask="url(#mark-knockout)"
+              />
+              <circle cx="526" cy="516" r="59.85" fill="#FFF2D1" />
+            </g>
+          </svg>
+          <p class="reset-eyebrow">The First-Day Reset · free · about three minutes</p>
+          <h1 id="intro-heading" class="reset-display">Stop repeating yesterday. <span>Start with today.</span></h1>
+          <p class="reset-lede">
+            Answer two questions. Get a first-day plan with one goal, one small action for today and one
+            question for tonight.
+          </p>
+          <p class="reset-privacy">
+            It all happens in this browser tab. Nothing you type is sent, saved or tracked.
+          </p>
+          <noscript>
+            <p class="reset-warning">The reset needs JavaScript. It runs only on this page and sends nothing anywhere.</p>
+          </noscript>
+          <button type="button" class="button reset-primary" data-go="area" hidden>
+            Start the reset <span aria-hidden="true">→</span>
+          </button>
+        </section>
+
+        <!-- Step 1: area and starting point -->
+        <section class="reset-step" id="step-area" aria-labelledby="area-heading" hidden>
+          <p class="reset-progress"><span>Step 1 of 3</span> · Your starting point</p>
+          <h2 id="area-heading" class="reset-display" tabindex="-1">What do you want to move away from?</h2>
+          <fieldset class="reset-areas">
+            <legend>Life area</legend>
+            <div class="reset-area-list" id="area-list"></div>
+          </fieldset>
+          <label class="reset-label" for="answer-start">
+            If nothing changes, what does an ordinary day look like a few years from now? Name one pattern.
+          </label>
+          <textarea id="answer-start" class="reset-input" rows="3" maxlength="400"
+            placeholder="A pattern I want to change…" autocomplete="off" spellcheck="true"></textarea>
+          <p class="reset-chip-label" id="start-chips-label">Or start from one of these:</p>
+          <div class="reset-chips" id="start-chips" role="group" aria-labelledby="start-chips-label"></div>
+          <p class="reset-hint" id="start-hint" aria-live="polite"></p>
+          <div class="reset-actions">
+            <button type="button" class="button reset-primary" id="to-direction" disabled>
+              Continue <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Step 2: direction -->
+        <section class="reset-step" id="step-direction" aria-labelledby="direction-heading" hidden>
+          <p class="reset-progress"><span>Step 2 of 3</span> · Your direction</p>
+          <h2 id="direction-heading" class="reset-display" tabindex="-1">What would better look like?</h2>
+          <label class="reset-label" for="answer-direction" id="direction-label">
+            What do you want to move toward? Describe a change that matters to you.
+          </label>
+          <textarea id="answer-direction" class="reset-input" rows="3" maxlength="400"
+            placeholder="The future I want to build…" autocomplete="off" spellcheck="true"></textarea>
+          <p class="reset-chip-label" id="direction-chips-label">Or start from one of these:</p>
+          <div class="reset-chips" id="direction-chips" role="group" aria-labelledby="direction-chips-label"></div>
+          <p class="reset-hint" id="direction-hint" aria-live="polite"></p>
+          <div class="reset-actions">
+            <button type="button" class="reset-back" data-go="area">← Back</button>
+            <button type="button" class="button reset-primary" id="to-plan" disabled>
+              Build my first-day plan <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Step 3: plan -->
+        <section class="reset-step" id="step-plan" aria-labelledby="plan-heading" hidden>
+          <p class="reset-progress"><span>Step 3 of 3</span> · Your first-day plan</p>
+          <h2 id="plan-heading" class="reset-display" tabindex="-1">Your first-day plan</h2>
+          <p class="reset-lede reset-lede-small">Built from your two answers. Edit anything, or swap today's quest.</p>
+
+          <article class="plan-card" aria-label="Your first-day plan">
+            <div class="plan-row" data-field="goal">
+              <p class="plan-kicker">1-year goal</p>
+              <p class="plan-text" id="plan-goal"></p>
+              <textarea class="reset-input plan-editor" id="edit-goal" rows="2" maxlength="200" aria-label="Edit your 1-year goal" hidden></textarea>
+              <div class="plan-controls">
+                <button type="button" class="plan-control" data-edit="goal" aria-controls="edit-goal">Edit</button>
+              </div>
+            </div>
+            <div class="plan-row" data-field="quest">
+              <p class="plan-kicker">Today's quest <span class="plan-count" id="quest-count"></span></p>
+              <p class="plan-text" id="plan-quest" aria-live="polite"></p>
+              <textarea class="reset-input plan-editor" id="edit-quest" rows="2" maxlength="200" aria-label="Edit today's quest" hidden></textarea>
+              <div class="plan-controls">
+                <button type="button" class="plan-control" id="swap-quest">Swap</button>
+                <button type="button" class="plan-control" data-edit="quest" aria-controls="edit-quest">Edit</button>
+              </div>
+            </div>
+            <div class="plan-row" data-field="question">
+              <p class="plan-kicker">Tonight's question</p>
+              <p class="plan-text plan-question" id="plan-question"></p>
+              <textarea class="reset-input plan-editor" id="edit-question" rows="3" maxlength="240" aria-label="Edit tonight's question" hidden></textarea>
+              <div class="plan-controls">
+                <button type="button" class="plan-control" data-edit="question" aria-controls="edit-question">Edit</button>
+              </div>
+            </div>
+          </article>
+
+          <div class="reset-downloads">
+            <h3 class="reset-subhead">Keep it where you'll see it</h3>
+            <div class="download-grid">
+              <figure class="download-item">
+                <canvas id="preview-card" class="download-preview" width="1080" height="1350" aria-label="Preview of your Reset Card"></canvas>
+                <figcaption>
+                  <button type="button" class="button button-ghost" id="download-card">Download Reset Card</button>
+                  <span>PNG · 1080 × 1350 · for sharing or saving</span>
+                </figcaption>
+              </figure>
+              <figure class="download-item">
+                <canvas id="preview-wallpaper" class="download-preview download-preview-tall" width="1179" height="2556" aria-label="Preview of your Lock Screen wallpaper"></canvas>
+                <figcaption>
+                  <button type="button" class="button button-ghost" id="download-wallpaper">Download Lock Screen wallpaper</button>
+                  <span>PNG · 1179 × 2556 · leaves room for the clock and widgets</span>
+                </figcaption>
+              </figure>
+            </div>
+            <p class="reset-hint" id="download-status" aria-live="polite"></p>
+          </div>
+
+          <aside class="reset-cta" aria-labelledby="cta-heading">
+            <h3 id="cta-heading" class="reset-display reset-cta-heading">Keep the daily practice on iPhone &amp; iPad</h3>
+            <p>
+              Inflection Point turns a plan like this into a daily practice: your quests for the day, a short
+              reflection each evening and your full history, all kept on your device.
+            </p>
+            <a class="button reset-primary" id="app-store-link"
+              href="https://apps.apple.com/app/id6759310530?pt=1329661&amp;ct=inflection_site_reset_tool&amp;mt=8"
+              >Download on the App Store <span aria-hidden="true">↗</span></a
+            >
+            <p class="reset-fineprint">
+              Free to download and to build your plan in the app. Saving it and using the daily practice needs
+              <strong>Lifetime Access: US$14.99 once</strong> in the US (Apple shows your local price). No
+              subscription, no account. Requires iOS 27 or later on iPhone and iPadOS 27 or later on iPad. This
+              page doesn't send your plan to the app; you'll answer the two questions again there.
+            </p>
+          </aside>
+
+          <div class="reset-actions reset-actions-end">
+            <button type="button" class="reset-back" data-go="direction">← Change my answers</button>
+            <button type="button" class="reset-back" id="start-over">Start over</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="/" aria-label="Inflection Point home"
+          ><img src="/images/brand-icon-20261123.webp" alt="" width="128" height="128" loading="lazy" /><span translate="no"
+            >Inflection Point</span
+          ></a
+        >
+        <nav aria-label="Footer navigation">
+          <a href="/">Home</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a
+          ><a href="mailto:nick@nickrae.net?subject=Inflection%20Point%20support">Support</a>
+        </nav>
+        <p>© 2026 Inflection Point</p>
+      </div>
+    </footer>
+  </body>
+</html>
