@@ -337,28 +337,31 @@
     ctx.textAlign = "left";
   }
 
-  /**
-   * iPhone Lock Screen wallpaper at the iPhone 17 Pro's native 1206 × 2622.
-   * Tested on December 3, 2026: iOS's default Lock Screen fit zooms the image
-   * slightly, cropping the sides, and a full widget row reaches well below the
-   * clock. So the plan is a narrow centred column (about 19% clear on each
-   * side) that starts at 50% of the height, with the mark below the text, and
-   * everything ends above the flashlight and camera buttons.
-   */
   function drawWallpaper(canvas) {
     var ctx = canvas.getContext("2d"), W = canvas.width, H = canvas.height;
-    var side = Math.round(W * 0.19), column = W - 2 * side, cx = W / 2;
+    // The default Photos crop on iPhone 17 Pro enlarged the image and moved
+    // the artwork up and right. Leave room for that crop and a full widget row.
+    var column = Math.round(W * 0.43), cx = Math.round(W * 0.46);
     ctx.fillStyle = COLORS.bg; ctx.fillRect(0, 0, W, H);
     var glow = ctx.createRadialGradient(cx, H * 0.64, 0, cx, H * 0.64, W);
     glow.addColorStop(0, "rgba(255,184,0,0.07)"); glow.addColorStop(1, "rgba(255,184,0,0)");
     ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-    var bandTop = Math.round(H * 0.50), bandBottom = Math.round(H * 0.80);
-    var markSize = 72, markGap = 44;
-    var layout = layoutBlocks(ctx, planBlocks({ goal: 50, quest: 42, question: 40, kicker: 24, kickerGap: 14, after: 40 }),
-      column, bandBottom - bandTop - markGap - markSize, 1.12);
-    var blockTop = bandTop + Math.max(0, (bandBottom - bandTop - markGap - markSize - layout.total) / 2);
-    drawBlocks(ctx, layout, cx, blockTop, true);
-    drawMark(ctx, cx - markSize / 2, blockTop + layout.total + markGap, markSize, COLORS.bg, 0.9);
+    var bandTop = Math.round(H * 0.60), bandBottom = Math.round(H * 0.84);
+    var markSize = 56, markGap = 25;
+    var textHeight = bandBottom - bandTop - markGap - markSize;
+    var layout = layoutBlocks(ctx, planBlocks({ goal: 40, quest: 34, question: 32, kicker: 21, kickerGap: 10, after: 23 }),
+      column, textHeight, 1.12);
+    // Long plans can reach the font-size floor. Scale the entire text block
+    // in that case so its last line and the mark stay inside the same band.
+    var scale = Math.min(1, textHeight / layout.total);
+    var blockHeight = layout.total * scale;
+    var blockTop = bandTop + (textHeight - blockHeight) / 2;
+    ctx.save();
+    ctx.translate(cx, blockTop);
+    ctx.scale(scale, scale);
+    drawBlocks(ctx, layout, 0, 0, true);
+    ctx.restore();
+    drawMark(ctx, cx - markSize / 2, blockTop + blockHeight + markGap, markSize, COLORS.bg, 0.9);
   }
 
   /** Redraws both previews. Synchronous (a few milliseconds), so it also works in background tabs. */
