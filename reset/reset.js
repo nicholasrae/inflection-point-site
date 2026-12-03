@@ -356,27 +356,36 @@
   }
 
   /** Redraws both previews. Synchronous (a few milliseconds), so it also works in background tabs. */
+  /** Bumped on every redraw; an image encoded for an older plan is never used. */
+  var planVersion = 0;
   function scheduleDraw() {
     if (!state.goal) return;
+    planVersion++;
     drawCard($("preview-card"));
     drawWallpaper($("preview-wallpaper"));
-    encodeSoon();
+    encodeSoon(planVersion);
   }
 
   // Images are encoded ahead of time so a tap can open the share sheet
-  // immediately (iOS requires the share to start within the tap).
-  var blobs = { card: null, wallpaper: null }, encodeTimer = null;
-  function encodeSoon() {
-    blobs.card = null; blobs.wallpaper = null;
+  // immediately (iOS requires the share to start within the tap). Each image
+  // is tagged with the plan version it was drawn from; a stale one is dropped.
+  var blobs = { version: -1, card: null, wallpaper: null }, encodeTimer = null;
+  function encodeSoon(version) {
+    blobs = { version: version, card: null, wallpaper: null };
     clearTimeout(encodeTimer);
     encodeTimer = setTimeout(function () {
-      $("preview-card").toBlob(function (b) { blobs.card = b; }, "image/png");
-      $("preview-wallpaper").toBlob(function (b) { blobs.wallpaper = b; }, "image/png");
+      ["card", "wallpaper"].forEach(function (which) {
+        $(which === "card" ? "preview-card" : "preview-wallpaper").toBlob(function (b) {
+          if (version === planVersion && blobs.version === version) blobs[which] = b;
+        }, "image/png");
+      });
     }, 250);
   }
 
-  function prefersShareSheet(file) {
-    return navigator.maxTouchPoints > 0 && typeof navigator.share === "function" &&
+  function isTouchDevice() { return navigator.maxTouchPoints > 0; }
+
+  function canShareFile(file) {
+    return isTouchDevice() && typeof navigator.share === "function" &&
       typeof navigator.canShare === "function" && navigator.canShare({ files: [file] });
   }
 
@@ -388,31 +397,60 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
   }
 
-  function deliver(blob, filename) {
+  /** iPhone/iPad fallback when the share sheet isn't available: a long-pressable image. */
+  var panelUrl = null;
+  function showSavePanel(blob, which) {
+    if (panelUrl) URL.revokeObjectURL(panelUrl);
+    panelUrl = URL.createObjectURL(blob);
+    var img = $("save-panel-img");
+    img.src = panelUrl;
+    img.alt = which === "card" ? "Your Reset Card" : "Your Lock Screen wallpaper";
+    img.className = "save-panel-img" + (which === "card" ? "" : " save-panel-img-tall");
+    $("save-panel").hidden = false;
+    $("save-panel").scrollIntoView({ block: "start" });
+    $("save-panel-close").focus({ preventScroll: true });
+    $("download-status").textContent = "";
+  }
+  function hideSavePanel() {
+    $("save-panel").hidden = true;
+    $("save-panel-img").removeAttribute("src");
+    if (panelUrl) { URL.revokeObjectURL(panelUrl); panelUrl = null; }
+  }
+
+  function deliver(blob, which, filename) {
     var status = $("download-status");
     if (!blob) { status.textContent = "Your browser couldn't create the image. Try a screenshot instead."; return; }
     var file = new File([blob], filename, { type: "image/png" });
-    if (prefersShareSheet(file)) {
+    if (canShareFile(file)) {
+      status.textContent = "Choose Save Image to add it to Photos.";
       navigator.share({ files: [file] }).then(function () {
         status.textContent = "Done. The image was made on your device.";
       }, function (error) {
-        if (error && error.name === "AbortError") return;
-        saveViaLink(blob, filename);
-        status.textContent = "Saved " + filename + ". It was made on your device.";
+        if (error && error.name === "AbortError") { status.textContent = ""; return; }
+        showSavePanel(blob, which);
       });
-      status.textContent = "Choose Save Image to add it to Photos.";
       return;
     }
+    if (isTouchDevice()) { showSavePanel(blob, which); return; }
     saveViaLink(blob, filename);
     status.textContent = "Saved " + filename + ". It was made on your device.";
   }
 
-  function download(which, filename) {
+  function download(which, filename, retried) {
     closeEditors();
+    var version = planVersion;
+    if (blobs.version === version && blobs[which]) { deliver(blobs[which], which, filename); return; }
     var canvas = $(which === "card" ? "preview-card" : "preview-wallpaper");
-    if (blobs[which]) { deliver(blobs[which], filename); return; }
     if (which === "card") drawCard(canvas); else drawWallpaper(canvas);
-    canvas.toBlob(function (blob) { blobs[which] = blob; deliver(blob, filename); }, "image/png");
+    canvas.toBlob(function (blob) {
+      if (version !== planVersion) {
+        // The plan changed while this image was encoding: never deliver it.
+        if (!retried) download(which, filename, true);
+        return;
+      }
+      if (blobs.version === version) blobs[which] = blob;
+      deliver(blob, which, filename);
+    }, "image/png");
   }
 
   // ---- Wiring ---------------------------------------------------------------
@@ -444,6 +482,7 @@
       b.addEventListener("click", function () { toggleEdit(b.getAttribute("data-edit"), b); });
     });
     $("swap-quest").addEventListener("click", swapQuest);
+    $("save-panel-close").addEventListener("click", hideSavePanel);
     $("download-card").addEventListener("click", function () { download("card", "inflection-point-reset-card.png"); });
     $("download-wallpaper").addEventListener("click", function () { download("wallpaper", "inflection-point-lock-screen.png"); });
     Object.keys(FIELDS).forEach(function (field) {

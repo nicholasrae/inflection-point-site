@@ -5,7 +5,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080807" />
@@ -200,6 +200,11 @@
               </figure>
             </div>
             <p class="reset-hint" id="download-status" aria-live="polite"></p>
+            <div class="save-panel" id="save-panel" hidden>
+              <p class="save-panel-text">Press and hold the image, then tap <strong>Save to Photos</strong>.</p>
+              <img id="save-panel-img" class="save-panel-img" alt="" />
+              <button type="button" class="button button-ghost" id="save-panel-close">Done</button>
+            </div>
           </div>
 
           <aside class="reset-cta" aria-labelledby="cta-heading">

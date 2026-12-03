@@ -121,7 +121,7 @@
       quests: ["Send a thoughtful message to someone I care about.",
         "Ask one person how they are and listen without my phone.",
         "Plan one small thing to do with someone this week."] },
-    { home: "mind", goal: "Spend my attention on what matters to me.",
+    { home: "mind", goal: "Give my attention to what matters to me.",
       prompt: "When did I reach for my phone today, and what was I avoiding?",
       keywords: ["phone", "scroll*", "doomscroll*", "screen*", "social media", "instagram", "tiktok", "youtube",
         "netflix", "twitter", "reddit", "distract*", "notifications", "gaming", "feed", "feeds"],

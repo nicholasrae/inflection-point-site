@@ -376,6 +376,34 @@ h2.reset-display {
   border-color: var(--amber);
 }
 
+.save-panel {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--amber);
+  border-radius: 16px;
+  background: var(--card);
+}
+.save-panel[hidden] {
+  display: none;
+}
+.save-panel-text {
+  margin: 0 0 14px;
+  color: var(--text);
+}
+.save-panel-img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto 16px;
+  border-radius: 12px;
+  -webkit-touch-callout: default;
+  user-select: auto;
+}
+.save-panel-img-tall {
+  max-width: 280px;
+}
+
 /* App Store */
 .reset-cta {
   margin-top: 48px !important;
@@ -429,6 +457,23 @@ h2.reset-display {
   }
   .reset-cta .button {
     width: 100%;
+  }
+}
+/* Below 480px the two previews stack, so each is larger and its button full width. */
+@media (max-width: 479px) {
+  .download-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .download-preview-tall {
+    width: 72%;
+    margin-inline: auto;
+  }
+  .download-item figcaption span {
+    font-size: 0.82rem;
+  }
+  .button-ghost {
+    font-size: 0.88rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
